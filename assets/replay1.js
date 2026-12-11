@@ -1,4 +1,4 @@
-/* RAPTOR showcase: Product 4 operations-network replay in 3D.
+/* RAPTOR showcase: Product 1 operations-network replay in 3D.
  *
  * Plays back precomputed runs of the event-driven simulator (bundle.json,
  * written by scripts/export_viewer_bundle.py): every slider position is a

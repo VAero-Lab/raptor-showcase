@@ -1,4 +1,4 @@
-/* RAPTOR showcase: Product 5 recorded sessions in 3D.
+/* RAPTOR showcase: Product 2 recorded sessions in 3D.
  *
  * Replays what the live service sent during scripted sessions
  * (scripts/record_sessions.py): its event stream, the 4D trajectories it

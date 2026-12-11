@@ -1,7 +1,7 @@
-/* Product 5 showcase: live emulation service. Data: window.P5 (data/p5.js). */
+/* Product 2 showcase: live emulation service. Data: window.P2 (data/p2.js). */
 (function () {
   "use strict";
-  const D = window.P5, RC = window.RC, $ = (id) => document.getElementById(id);
+  const D = window.P2, RC = window.RC, $ = (id) => document.getElementById(id);
   const pct = (v) => (v === null || v === undefined ? "–" : (100 * v).toFixed(0) + " %");
   const f1 = (v) => (v === null || v === undefined ? "–" : (+v).toFixed(1));
   const mci = (a, f) => (!a || a[0] === null ? "–" : f(a[0]) + (a[1] !== null && a[1] > 0 ? ` ± ${f(a[1])}` : ""));
@@ -16,7 +16,7 @@
     const n = D.nominal || {}, t = n.traffic || {};
     RC.tiles($("tiles"), [
       n.http ? { value: `${n.http.p95.toFixed(2)} ms`, label: "order intake, HTTP p95", note: `engine p95 ${n.engine.p95.toFixed(2)} ms · target 200 ms` } : null,
-      D.crosscheck ? { value: `${D.crosscheck.identical} / ${D.crosscheck.reps}`, label: "identical to Product 4 with traffic off", note: "event logs compared line by line" } : null,
+      D.crosscheck ? { value: `${D.crosscheck.identical} / ${D.crosscheck.reps}`, label: "identical to Product 1 with traffic off", note: "event logs compared line by line" } : null,
       D.determinism ? { value: D.determinism.identical ? "identical" : "differs", label: "same seed, run twice", note: `${D.determinism.events.toLocaleString()} events` } : null,
       n.traffic ? { value: String(Math.round(t.holds)), label: "departures held per day (nominal)", note: `${(t.delay_s_total / 60).toFixed(0)} min of deconfliction delay per day` } : null,
       n.traffic && t.reserve_priority_landings !== undefined && t.reserve_priority_landings !== null ? { value: t.reserve_priority_landings.toFixed(1), label: "priority landings per day", note: `to protect the 15 % reserve · lowest landing SOC ${(100 * (t.min_landing_soc ?? 0)).toFixed(1)} %` } : null,
@@ -40,17 +40,17 @@
   function crosscheck() {
     const C = D.crosscheck; if (!C) return;
     const rows = C.rows.map((r) => {
-      const ch = r.p4[0] ? (100 * (r.on[0] - r.p4[0])) / r.p4[0] : null;
-      return [KPI_NAMES[r.kpi] || r.kpi, mci(r.p4, f1x(r.kpi)), mci(r.off, f1x(r.kpi)), mci(r.on, f1x(r.kpi)),
+      const ch = r.p1[0] ? (100 * (r.on[0] - r.p1[0])) / r.p1[0] : null;
+      return [KPI_NAMES[r.kpi] || r.kpi, mci(r.p1, f1x(r.kpi)), mci(r.off, f1x(r.kpi)), mci(r.on, f1x(r.kpi)),
               ch === null ? "–" : (ch >= 0 ? "+" : "") + ch.toFixed(0) + " %", r.overlap ? "yes" : "no"];
     });
-    RC.table($("crosscheck"), ["KPI", "Product 4", "service, traffic off", "service, traffic on", "traffic on vs Product 4", "CIs overlap"], rows,
+    RC.table($("crosscheck"), ["KPI", "Product 1", "service, traffic off", "service, traffic on", "traffic on vs Product 1", "CIs overlap"], rows,
       { title: "Same simulator, driven live", note: `Traffic off: identical event logs in ${C.identical} of ${C.reps} realizations. Traffic on: 4D deconfliction delays departures and holds aircraft on pads, so response times and energy rise. Quote the two as different models.` });
     const sel = C.rows.filter((r) => /p95/.test(r.kpi));
     RC.bars($("crosscheck-bars"), {
-      title: "What deconfliction costs", subtitle: "p95 response time, Product 4 vs the service with traffic on",
+      title: "What deconfliction costs", subtitle: "p95 response time, Product 1 vs the service with traffic on",
       categories: sel.map((r) => (KPI_NAMES[r.kpi] || r.kpi).replace(" p95 [min]", "")), categoryLabel: "urgency",
-      series: [{ name: "Product 4 (no traffic management)", values: sel.map((r) => r.p4[0]), err: sel.map((r) => r.p4[1]) },
+      series: [{ name: "Product 1 (no traffic management)", values: sel.map((r) => r.p1[0]), err: sel.map((r) => r.p1[1]) },
                { name: "service, 4D deconfliction", values: sel.map((r) => r.on[0]), err: sel.map((r) => r.on[1]) }],
       y: { label: "p95 [min]", min: 0, fmt: (v) => v.toFixed(0) },
     });
@@ -163,8 +163,8 @@
   };
 
   document.addEventListener("DOMContentLoaded", () => {
-    if (!D) { document.querySelector("main").textContent = "data/p5.js is missing: run python -m scripts.build_showcase"; return; }
+    if (!D) { document.querySelector("main").textContent = "data/p2.js is missing: run python -m scripts.build_showcase"; return; }
     header(); latency(); crosscheck(); peaks(); congestion(); failure(); unknown(); cache(); inputs();
-    window.gallery($("gallery"), "figures/p5", D.figures, CAPTIONS);
+    window.gallery($("gallery"), "figures/p2", D.figures, CAPTIONS);
   });
 })();

@@ -1,7 +1,7 @@
-/* Product 4 showcase: operations network. Data: window.P4 (data/p4.js). */
+/* Product 1 showcase: operations network. Data: window.P1 (data/p1.js). */
 (function () {
   "use strict";
-  const D = window.P4, RC = window.RC, $ = (id) => document.getElementById(id);
+  const D = window.P1, RC = window.RC, $ = (id) => document.getElementById(id);
   const pct = (v) => (v === null || v === undefined ? "–" : (100 * v).toFixed(v >= 0.995 || v < 0.1 ? 1 : 0) + " %");
   const min1 = (v) => (v === null || v === undefined ? "–" : (+v).toFixed(1));
   const mci = (a, f) => (!a || a[0] === null ? "–" : f(a[0]) + (a[1] !== null && a[1] > 0 ? ` ± ${f(a[1])}` : ""));
@@ -205,8 +205,8 @@
   };
 
   document.addEventListener("DOMContentLoaded", () => {
-    if (!D) { document.querySelector("main").textContent = "data/p4.js is missing: run python -m scripts.build_showcase"; return; }
+    if (!D) { document.querySelector("main").textContent = "data/p1.js is missing: run python -m scripts.build_showcase"; return; }
     header(); legs(); design(); operations(); comparison(); sensitivity();
-    window.gallery($("gallery"), "figures/p4", D.figures, CAPTIONS);
+    window.gallery($("gallery"), "figures/p1", D.figures, CAPTIONS);
   });
 })();
